@@ -286,7 +286,7 @@ $('#gv').innerHTML='<option value="">اختر المحافظة</option>'+'الق
 function cr(){const k=Object.keys(cart);$('#cn').textContent=k.reduce((s,i)=>s+cart[i],0);let t=0;$('#ci').innerHTML=k.length?k.map(i=>{const p=P.find(x=>x.id==i),l=p.p*cart[i];t+=l;return '<div class="it">'+(p.i.startsWith('<')?'':'<img src="'+p.i+'" alt="" style="width:50px;height:50px;border-radius:10px;object-fit:cover">')+'<span style="flex:1">'+p.n+'<br><small style="color:var(--mut)">'+fmt(p.p)+'</small></span><span class="q"><button data-q="-'+i+'" aria-label="إنقاص">−</button> '+cart[i]+' <button data-q="'+i+'" aria-label="زيادة">+</button></span><b style="min-width:70px;text-align:end">'+fmt(l)+'</b></div>'}).join(''):'<p style="color:var(--mut)">السلة فاضية. اختار منتجاتك من القائمة.</p>';$('#ct').textContent=fmt(t);return t}
 const PM={cod:'دفع عند الاستلام',wal:'إنستاباي',card:'بطاقة بنكية'};
 const pv=()=>(document.querySelector('input[name=pm]:checked')||{}).value||'';
-function pn(){const v=pv();$('#pn').innerHTML=!v?'اختار طريقة الدفع عشان تقدر تأكد الطلب.':v=='cod'?'هتدفع للمندوب عند استلام الطلب.':v=='wal'?'حوّل إجمالي الطلب على <b>'+PAYNUM+'</b> وابعت صورة التحويل على واتساب.':(PAYLINK?'هتقدر تدفع بالبطاقة من صفحة دفع آمنة بعد تأكيد الطلب.':'هنبعتلك لينك دفع آمن بالبطاقة على واتساب بعد تأكيد الطلب.')}
+function pn(){const v=pv();$('#pn').innerHTML=!v?'اختار طريقة الدفع عشان تقدر تأكد الطلب.':v=='cod'?'هتدفع للمندوب عند استلام الطلب.':v=='wal'?(BIG?'الطلب 4000 ج.م أو أكتر، فالدفع عن طريق إنستاباي فقط. ادفع نص المبلغ ('+fmt(Math.ceil(AMT/2))+') للتأكيد على <b>'+PAYNUM+'</b> وابعت صورة التحويل على واتساب، وبعدها يتم إتمام التوصيل.':'حوّل إجمالي الطلب على <b>'+PAYNUM+'</b> وابعت صورة التحويل على واتساب.'):(PAYLINK?'هتقدر تدفع بالبطاقة من صفحة دفع آمنة بعد تأكيد الطلب.':'هنبعتلك لينك دفع آمن بالبطاقة على واتساب بعد تأكيد الطلب.')}
 document.querySelectorAll('input[name=pm]').forEach(r=>r.onchange=pn);pn();cr();$('#dl').src=document.querySelector('nav .ring img').src;
 function mv(){const b=document.querySelector('#sg button.on'),t=$('#th');if(b&&t){t.style.width=b.offsetWidth+'px';t.style.transform='translateX('+b.offsetLeft+'px)'}}
 function draw(){const FI={all:'<path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/>',skin:'<path d="M12 3C8 9 6 12 6 15a6 6 0 0012 0c0-3-2-6-6-12z"/>',hair:'<path d="M4 8c3-4 5 4 8 0s5 4 8 0M4 15c3-4 5 4 8 0s5 4 8 0"/>',body:'<path d="M7 9h10v10a2 2 0 01-2 2H9a2 2 0 01-2-2zM6 5h12v4H6z"/>'};
@@ -304,19 +304,19 @@ if(!/^01\d{9}$/.test($('#ph').value.replace(/\s/g,''))){er.textContent='رقم �
 if(!pv()){er.textContent='اختار طريقة الدفع: دفع عند الاستلام أو إنستاباي.';return}
 const v=pv(),no='VD-'+Date.now().toString().slice(-6),t=cr();
 const l=k.map(i=>{const p=P.find(x=>x.id==i);return '- '+p.n+' × '+cart[i]+' = '+fmt(p.p*cart[i])}).join('\n');
-const m='طلب جديد من موقع فيرديا\nرقم الطلب: '+no+'\nالاسم: '+$('#nm').value+'\nالموبايل: '+$('#ph').value+'\nالمنطقة: '+$('#gv').value+'\nالعنوان: '+$('#ad').value+'\nطريقة الدفع: '+PM[v]+'\n\nالمنتجات:\n'+l+'\n\nإجمالي المنتجات: '+fmt(t)+'\nالتوصيل: '+(t>=FREE?'مجاني (طلب 500 ج.م أو أكتر)':fmt(SHIP))+'\nالإجمالي المطلوب: '+fmt(t>=FREE?t:t+SHIP);
+const m='طلب جديد من موقع فيرديا\nرقم الطلب: '+no+'\nالاسم: '+$('#nm').value+'\nالموبايل: '+$('#ph').value+'\nالمنطقة: '+$('#gv').value+'\nالعنوان: '+$('#ad').value+'\nطريقة الدفع: '+PM[v]+(BIG?' (ادفع نص المبلغ مقدماً: '+fmt(Math.ceil(AMT/2))+' للتأكيد)':'')+'\n\nالمنتجات:\n'+l+'\n\nإجمالي المنتجات: '+fmt(t)+'\nالتوصيل: '+(t>=FREE?'مجاني (طلب 500 ج.م أو أكتر)':fmt(SHIP))+'\nالإجمالي المطلوب: '+fmt(t>=FREE?t:t+SHIP);
 const wu='https://wa.me/201061400837?text='+encodeURIComponent(m);window.open(wu,'_blank');
 cart={};cr();er.className='er ok';er.innerHTML='تم تجهيز طلبك رقم '+no+'. لو واتساب ماتفتحش اضغط <a href="'+wu+'" target="_blank" rel="noopener">هنا لإرسال الطلب</a>.'+(v=='card'&&PAYLINK?' <a href="'+PAYLINK+'" target="_blank" rel="noopener">ادفع بالبطاقة الآن</a>':'')};
 $('#nf').onsubmit=e=>{e.preventDefault();const n=$('#np').value.trim();if(!n){$('#np').focus();return}window.open('https://wa.me/201061400837?text='+encodeURIComponent('عايز أسجل في قائمة عروض الجملة. رقمي: '+n),'_blank')};
 const hs=document.querySelector('.stage');document.querySelector('.hero').addEventListener('mousemove',e=>{const x=(e.clientX/innerWidth-.5)*12,y=(e.clientY/innerHeight-.5)*12;hs.style.transform='rotateY('+(-x)+'deg) rotateX('+y+'deg)'});
 
 document.querySelectorAll('.ch i').forEach(i=>{const s=document.querySelector('.so a[aria-label='+i.dataset.k+'] svg');if(s)i.appendChild(s.cloneNode(true))});
-var SHIP=50,FREE=500;
+var SHIP=50,FREE=500,BIG=false,AMT=0,BIGMIN=4000;
 function cr(){const k=Object.keys(cart);$('#cn').textContent=k.reduce((s,i)=>s+cart[i],0);let t=0;$('#ci').innerHTML=k.length?k.map(i=>{const p=P.find(x=>x.id==i),l=p.p*cart[i];t+=l;return '<div class="it">'+(p.i.startsWith('<')?'':'<img src="'+p.i+'" alt="" style="width:50px;height:50px;border-radius:10px;object-fit:cover">')+'<span style="flex:1">'+p.n+'<br><small style="color:var(--mut)">'+fmt(p.p)+'</small></span><span class="q"><button data-q="-'+i+'" aria-label="إنقاص">−</button> '+cart[i]+' <button data-q="'+i+'" aria-label="زيادة">+</button></span><b style="min-width:70px;text-align:end">'+fmt(l)+'</b></div>'}).join(''):'<p style="color:var(--mut)">السلة فاضية. اختار منتجاتك من القائمة.</p>';
-const area=$('#gv').value,free=t>=FREE,sh=t&&area&&!free?SHIP:0;
-$('#cs').textContent=fmt(t);$('#cd').innerHTML=!t?'—':!area?'اختار المنطقة':free?'<s>'+fmt(SHIP)+'</s><em class="fr">مجاني · تم الخصم</em>':fmt(SHIP);
+const free=t>=FREE,sh=t&&!free?SHIP:0;
+$('#cs').textContent=fmt(t);$('#cd').innerHTML=!t?'—':free?'<s>'+fmt(SHIP)+'</s><em class="fr">مجاني · تم الخصم</em>':fmt(SHIP);
 $('#pb').style.width=Math.min(100,t/FREE*100)+'%';const f=$('#cf');f.className=free?'ok':'';f.textContent=!t?'':free?'تم خصم سعر التوصيل، التوصيل مجاني على طلبك.':'ضيف '+fmt(FREE-t)+' والتوصيل يبقى مجاني.';
-$('#ct').textContent=fmt(t+sh);return t}
+$('#ct').textContent=fmt(t+sh);BIG=t>=BIGMIN;AMT=t+sh;const cd=document.querySelector('input[name=pm][value=cod]');if(cd){cd.closest('label').style.display=BIG?'none':'';if(BIG){cd.checked=false;document.querySelector('input[name=pm][value=wal]').checked=true}try{pn()}catch(e){}}return t}
 $('#gv').onchange=cr;cr();
 const tk=$('#tk');[...tk.children].forEach(c=>tk.appendChild(c.cloneNode(true)));
 tk.onclick=e=>{const i=e.target.closest('.rc2 img');if(i){$('#lbi').src=i.src;$('#lb').classList.add('on')}};
